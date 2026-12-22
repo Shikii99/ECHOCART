@@ -1,0 +1,20 @@
+# Java build output
+backend/out/
+backend/bin/
+*.class
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Local secrets/configuration
+.env
+*.properties.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Optional local JDBC driver (download separately)
+backend/lib/*.jar

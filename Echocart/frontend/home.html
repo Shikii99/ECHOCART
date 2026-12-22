@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoCart Home</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eaeded;
+      color: #111;
+    }
+    .navbar {
+      background: #131921;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .logo { font-size: 26px; font-weight: bold; color: white; text-decoration: none; }
+    .logo span, .banner-text span { color: #ff9900; }
+    .search { flex: 1; min-width: 220px; display: flex; }
+    .search input { width: 100%; padding: 11px; border: 0; }
+    .search button {
+      background: #febd69; border: 0; padding: 10px 16px; cursor: pointer;
+    }
+    .navbar a:not(.logo) { color: white; text-decoration: none; font-size: 14px; }
+    .navbar a:hover, .menu a:hover { color: #ff9900; }
+    .menu {
+      background: #232f3e; color: white; display: flex; gap: 22px;
+      padding: 12px 20px; flex-wrap: wrap; font-size: 14px;
+    }
+    .menu a { color: white; text-decoration: none; }
+    .banner {
+      min-height: 300px; background: #d9d9d9; display: flex;
+      align-items: center; justify-content: space-between; gap: 24px;
+      padding: 35px 5%;
+    }
+    .banner-text { font-size: clamp(30px, 5vw, 45px); font-weight: bold; }
+    .banner img { width: min(42%, 450px); max-height: 250px; object-fit: cover; border-radius: 12px; }
+    .products {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px; padding: 20px;
+    }
+    .card {
+      background: white; padding: 15px; border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,.1);
+    }
+    .card img { width: 100%; height: 150px; object-fit: contain; }
+    button.action {
+      background: #ff9900; border: 0; padding: 9px 14px;
+      margin-top: 8px; cursor: pointer; border-radius: 5px;
+    }
+    button.action:hover { background: #e68a00; }
+    #apiStatus { padding: 0 20px 20px; }
+    @media (max-width: 850px) { .products { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) {
+      .products { grid-template-columns: 1fr; }
+      .banner { flex-direction: column; align-items: flex-start; }
+      .banner img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="home.html">Echo<span>cart</span></a>
+    <form class="search" id="searchForm">
+      <input type="search" id="searchInput" placeholder="Search EchoCart" aria-label="Search products">
+      <button type="submit" aria-label="Search">🔍</button>
+    </form>
+    <a href="signin.html">Hello, Sign in</a>
+    <a href="orders.html">Orders</a>
+    <a href="cart.html">Cart 🛒</a>
+  </header>
+
+  <nav class="menu">
+    <a href="home.html">All</a>
+    <a href="electronics.html">Electronics</a>
+    <a href="fashion.html">Fashion</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="groceries.html">Groceries</a>
+    <a href="deals.html">Today's Deals</a>
+    <a href="service.html">Customer Service</a>
+  </nav>
+
+  <section class="banner">
+    <div class="banner-text">Welcome to <span>EchoCart</span></div>
+    <img src="images/home.jpg" alt="EchoCart shopping banner">
+  </section>
+
+  <main>
+    <section class="products" aria-label="Shopping categories">
+      <article class="card">
+        <img src="images/laptop.png" alt="Electronics">
+        <h3>Electronics</h3>
+        <a href="electronics.html"><button class="action" type="button">Buy Now</button></a>
+      </article>
+      <article class="card">
+        <img src="images/D001.png" alt="Fashion">
+        <h3>Fashion</h3>
+        <a href="fashion.html"><button class="action" type="button">Buy Now</button></a>
+      </article>
+      <article class="card">
+        <img src="images/smartwatch.png" alt="Accessories">
+        <h3>Accessories</h3>
+        <a href="accessories.html"><button class="action" type="button">Buy Now</button></a>
+      </article>
+      <article class="card">
+        <img src="images/G101.png" alt="Groceries">
+        <h3>Groceries</h3>
+        <a href="groceries.html"><button class="action" type="button">Buy Now</button></a>
+      </article>
+    </section>
+    <p id="apiStatus" role="status">Connecting to the EchoCart product server…</p>
+  </main>
+  <script src="home.js"></script>
+</body>
+</html>
